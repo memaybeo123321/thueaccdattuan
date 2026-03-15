@@ -1,0 +1,183 @@
+import React from 'react';
+
+// Components
+const Navbar = () => {
+  return (
+    <nav>
+      <h1>LQRent</h1>
+      <ul>
+        <li><a href="                             
+        <li><a href="#">Kho Nick</a></li>
+        <li><a href="                          
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+      <button>Đăng nhập</button>
+    </nav>
+  );
+};
+
+const TickerTape = () => {
+  return (
+    <div>
+      {[...RENTALS, ...RENTALS].map((r, i) => (
+        <div key={i}>
+          {r.user} vừa thuê nick {r.rank} — {r.champs} tướng ({r.time})
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const LiveStatus = () => {
+  return (
+    <div>
+      <span>LIVE</span>
+      892 nick Liên Quân đang sẵn sàng | 67 lượt thuê trong 1 giờ qua
+    </div>
+  );
+};
+
+const HeroSection = () => {
+  return (
+    <section>
+      <h1>Chuyên thuê nick Liên Quân Mobile</h1>
+      <p>Nick Liên Quân Rank cao — Skin hiếm — Giá tốt</p>
+      <input type="search" placeholder="Tìm theo rank, số tướng, skin..." />
+    </section>
+  );
+};
+
+const RankCategories = () => {
+  const ranks = [
+    { name: 'Chiến Tướng', count: 10 },
+    { name: 'Cao Thủ', count: 20 },
+    { name: 'Tinh Anh', count: 30 },
+    { name: 'Kim Cương', count: 40 },
+    { name: 'Bạch Kim', count: 50 },
+    { name: 'Vàng', count: 60 },
+    { name: 'Bạc', count: 70 },
+    { name: 'Đồng', count: 80 },
+  ];
+
+  return (
+    <section>
+      <h2>Phân loại theo Rank</h2>
+      <ul>
+        {ranks.map((rank) => (
+          <li key={rank.name}>
+            {rank.name} ({rank.count} nick)
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const AccountCard = ({ rank, champions, skins, winRate, priceMonth, priceDay, hot }) => {
+  return (
+    <div>
+      {hot && <span>HOT</span>}
+      <h3>Liên Quân {rank}</h3>
+      <ul>
+        <li>{champions} Tướng</li>
+        <li>{skins} Skin</li>
+        {winRate && <li>{winRate}% Thắng</li>}
+      </ul>
+      <p>
+        {priceMonth}/tháng
+        {priceDay && ` (${priceDay}/ngày)`}
+      </p>
+      <button>Kích hoạt</button>
+    </div>
+  );
+};
+
+const AccountList = () => {
+  const accounts = [
+    { rank: 'Chiến Tướng', champions: 50, skins: 100, winRate: 80, priceMonth: '200k', priceDay: '10k', hot: true },
+    { rank: 'Cao Thủ', champions: 40, skins: 80, winRate: 70, priceMonth: '150k', priceDay: '8k', hot: false },
+  ];
+
+  return (
+    <section>
+      <h2>Kho nick nổi bật</h2>
+      <ul>
+        {accounts.map((acc, i) => (
+          <li key={i}>
+            <AccountCard {...acc} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const HowItWorks = () => {
+  const steps = [
+    { title: 'Đăng ký tài khoản', desc: 'Tạo tài khoản trên LQRent' },
+    { title: 'Chọn nick', desc: 'Chọn nick phù hợp với nhu cầu' },
+    { title: 'Thanh toán', desc: 'Thanh toán an toàn qua hệ thống' },
+    { title: 'Kích hoạt', desc: 'Nhận thông tin đăng nhập và trải nghiệm' },
+  ];
+
+  return (
+    <section>
+      <h2>Hướng dẫn thuê nick</h2>
+      <ul>
+        {steps.map((step, i) => (
+          <li key={i}>
+            <h3>BƯỚC {i + 1}</h3>
+            <p>{step.title}</p>
+            <p>{step.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const ContactSection = () => {
+  return (
+    <section>
+      <h2>Liên hệ hỗ trợ</h2>
+      <p>Đội ngũ hỗ trợ 24/7, phản hồi trong vòng 5 phút.</p>
+      <ul>
+        <li>Email: support@lqrent.vn</li>
+        <li>Phone: 0901 234 567</li>
+        <li>Zalo: 0901 234 567</li>
+      </ul>
+    </section>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer>
+      <p>LQRent © 2026 — Chuyên thuê nick Liên Quân Mobile</p>
+      <ul>
+        <li><a href="                           
+        <li><a href="#">Chính sách bảo mật</a></li>
+        <li><a href="#">Hỗ trợ</a></li>
+      </ul>
+    </footer>
+  );
+};
+
+// Main App
+const App = () => {
+  return (
+    <div>
+      <Navbar />
+      <TickerTape />
+      <LiveStatus />
+      <HeroSection />
+      <RankCategories />
+      <AccountList />
+      <HowItWorks />
+      <ContactSection />
+      <Footer />
+    </div>
+  );
+};
+
+export default App;
